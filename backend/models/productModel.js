@@ -1,0 +1,545 @@
+const db = require('../config/db');
+
+const ProductModel = {
+  async getAll() {
+    const [rows] = await db.query('SELECT * FROM products');
+    return rows;
+  },
+
+  async getById(id) {
+    const [rows] = await db.query('SELECT * FROM products WHERE id = ?', [id]);
+    return rows[0] || null;
+  },
+
+  async count() {
+    const [rows] = await db.query('SELECT COUNT(*) as count FROM products');
+    return rows[0].count;
+  },
+
+  async create(product) {
+    const [result] = await db.query(
+      `INSERT INTO products 
+       (id, name, category, subcategory, brand, price, original_price, rating, reviews, description, image_url, sizes, colors, stock) 
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        product.id,
+        product.name,
+        product.category,
+        product.subcategory,
+        product.brand,
+        product.price,
+        product.originalPrice,
+        product.rating,
+        product.reviews,
+        product.description,
+        product.image,
+        product.sizes.join(','),
+        product.colors.join(','),
+        product.stock
+      ]
+    );
+    return result.insertId;
+  },
+
+  async seedDefaultProducts() {
+    const count = await this.count();
+    if (count > 0) return;
+
+    // Seeding product database from static catalog data
+    const defaultProducts = [
+      // Men's Products (10)
+      {
+        id: 1,
+        name: "Classic Black T-Shirt",
+        category: "Men",
+        subcategory: "T-Shirts",
+        brand: "StyleWear",
+        price: 499,
+        originalPrice: 799,
+        rating: 4.5,
+        reviews: 245,
+        description: "Premium quality black t-shirt perfect for everyday wear. Made from 100% cotton fabric, breathable and comfortable.",
+        image: "images/men/classic-black-tshirt.jpg",
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        stock: 45,
+        colors: ["Black", "White", "Navy"]
+      },
+      {
+        id: 2,
+        name: "Blue Denim Jeans",
+        category: "Men",
+        subcategory: "Jeans",
+        brand: "DenimCo",
+        price: 1299,
+        originalPrice: 1999,
+        rating: 4.7,
+        reviews: 512,
+        description: "Stylish blue denim jeans with comfortable fit. Perfect for casual and semi-formal occasions.",
+        image: "images/men/blue-denim-jeans.jpg",
+        sizes: ["28", "30", "32", "34", "36"],
+        stock: 30,
+        colors: ["Light Blue", "Dark Blue", "Black"]
+      },
+      {
+        id: 3,
+        name: "Formal White Shirt",
+        category: "Men",
+        subcategory: "Shirts",
+        brand: "FormalStyle",
+        price: 799,
+        originalPrice: 1299,
+        rating: 4.4,
+        reviews: 189,
+        description: "Crisp white formal shirt ideal for office and formal occasions. Premium cotton blend.",
+        image: "images/men/formal-white-shirt.jpg",
+        sizes: ["S", "M", "L", "XL"],
+        stock: 25,
+        colors: ["White", "Light Blue", "Pink"]
+      },
+      {
+        id: 4,
+        name: "Leather Jacket Brown",
+        category: "Men",
+        subcategory: "Jackets",
+        brand: "LeatherPro",
+        price: 3499,
+        originalPrice: 5999,
+        rating: 4.8,
+        reviews: 423,
+        description: "Premium brown leather jacket for a classic, sophisticated look. Perfect for all seasons.",
+        image: "images/men/leather-jacket-brown.jpg",
+        sizes: ["S", "M", "L", "XL"],
+        stock: 15,
+        colors: ["Brown", "Black"]
+      },
+      {
+        id: 5,
+        name: "Running Shoes Black",
+        category: "Men",
+        subcategory: "Shoes",
+        brand: "SportRun",
+        price: 2499,
+        originalPrice: 3999,
+        rating: 4.6,
+        reviews: 678,
+        description: "Comfortable running shoes with excellent grip and cushioning. Suitable for gym and outdoor activities.",
+        image: "images/men/running-shoes-black.jpg",
+        sizes: ["6", "7", "8", "9", "10", "11"],
+        stock: 50,
+        colors: ["Black", "White", "Blue"]
+      },
+      {
+        id: 6,
+        name: "Casual Grey Hoodie",
+        category: "Men",
+        subcategory: "T-Shirts",
+        brand: "ComfortWear",
+        price: 899,
+        originalPrice: 1499,
+        rating: 4.5,
+        reviews: 334,
+        description: "Cozy grey hoodie perfect for casual outings and lazy days. Made from soft cotton-polyester blend.",
+        image: "images/men/casual-grey-hoodie.jpg",
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        stock: 35,
+        colors: ["Grey", "Black", "Navy"]
+      },
+      {
+        id: 7,
+        name: "Chino Khaki Pants",
+        category: "Men",
+        subcategory: "Jeans",
+        brand: "CasualStyle",
+        price: 1099,
+        originalPrice: 1799,
+        rating: 4.4,
+        reviews: 267,
+        description: "Versatile khaki chino pants suitable for casual and semi-formal wear. Comfortable fit.",
+        image: "images/men/chino-khaki-pants.jpg",
+        sizes: ["28", "30", "32", "34", "36"],
+        stock: 28,
+        colors: ["Khaki", "Navy", "Olive"]
+      },
+      {
+        id: 8,
+        name: "Polo Shirt Navy",
+        category: "Men",
+        subcategory: "Shirts",
+        brand: "ClassicWear",
+        price: 649,
+        originalPrice: 1099,
+        rating: 4.3,
+        reviews: 201,
+        description: "Classic navy polo shirt for a smart casual look. Made from premium pique cotton.",
+        image: "images/men/polo-shirt-navy.jpg",
+        sizes: ["S", "M", "L", "XL"],
+        stock: 40,
+        colors: ["Navy", "White", "Red"]
+      },
+      {
+        id: 9,
+        name: "Denim Jacket Blue",
+        category: "Men",
+        subcategory: "Jackets",
+        brand: "DenimWear",
+        price: 1699,
+        originalPrice: 2699,
+        rating: 4.6,
+        reviews: 389,
+        description: "Trendy blue denim jacket perfect for layering. Classic style that never goes out of fashion.",
+        image: "images/men/denim-jacket-blue.jpg",
+        sizes: ["S", "M", "L", "XL"],
+        stock: 22,
+        colors: ["Light Blue", "Dark Blue", "Black"]
+      },
+      {
+        id: 10,
+        name: "Casual Sneakers White",
+        category: "Men",
+        subcategory: "Shoes",
+        brand: "StreetStyle",
+        price: 1799,
+        originalPrice: 2999,
+        rating: 4.5,
+        reviews: 456,
+        description: "Stylish white casual sneakers perfect for everyday wear. Comfortable and versatile.",
+        image: "images/men/casual-sneakers-white.jpg",
+        sizes: ["6", "7", "8", "9", "10", "11"],
+        stock: 55,
+        colors: ["White", "Black", "Grey"]
+      },
+
+      // Women's Products (10)
+      {
+        id: 11,
+        name: "Pink Casual Dress",
+        category: "Women",
+        subcategory: "Dresses",
+        brand: "ElegantWear",
+        price: 999,
+        originalPrice: 1699,
+        rating: 4.6,
+        reviews: 345,
+        description: "Beautiful pink casual dress perfect for parties and casual outings. Comfortable and stylish.",
+        image: "images/women/pink-casual-dress.jpg",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        stock: 38,
+        colors: ["Pink", "Blue", "White"]
+      },
+      {
+        id: 12,
+        name: "Black Skinny Jeans",
+        category: "Women",
+        subcategory: "Jeans",
+        brand: "DenimCo",
+        price: 1199,
+        originalPrice: 1899,
+        rating: 4.7,
+        reviews: 567,
+        description: "Trendy black skinny jeans that flatter every figure. Perfect for casual and formal occasions.",
+        image: "images/women/black-skinny-jeans.jpg",
+        sizes: ["24", "26", "28", "30"],
+        stock: 32,
+        colors: ["Black", "Blue", "Grey"]
+      },
+      {
+        id: 13,
+        name: "White Crop Top",
+        category: "Women",
+        subcategory: "T-Shirts",
+        brand: "StyleWear",
+        price: 549,
+        originalPrice: 899,
+        rating: 4.4,
+        reviews: 278,
+        description: "Trendy white crop top perfect for summer. Great to pair with jeans or skirts.",
+        image: "images/women/white-crop-top.jpg",
+        sizes: ["XS", "S", "M", "L"],
+        stock: 42,
+        colors: ["White", "Black", "Red"]
+      },
+      {
+        id: 14,
+        name: "Denim Jacket Light Blue",
+        category: "Women",
+        subcategory: "Jackets",
+        brand: "DenimWear",
+        price: 1599,
+        originalPrice: 2599,
+        rating: 4.5,
+        reviews: 401,
+        description: "Lightweight denim jacket perfect for layering. Classic style for all seasons.",
+        image: "images/women/denim-jacket-light-blue.jpg",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        stock: 26,
+        colors: ["Light Blue", "Dark Blue"]
+      },
+      {
+        id: 15,
+        name: "Women's Running Shoes",
+        category: "Women",
+        subcategory: "Shoes",
+        brand: "SportRun",
+        price: 2299,
+        originalPrice: 3699,
+        rating: 4.6,
+        reviews: 512,
+        description: "Professional running shoes designed for women with excellent cushioning and support.",
+        image: "images/women/womens-running-shoes.jpg",
+        sizes: ["4", "5", "6", "7", "8", "9"],
+        stock: 48,
+        colors: ["Pink", "Purple", "Grey"]
+      },
+      {
+        id: 16,
+        name: "Floral Summer Dress",
+        category: "Women",
+        subcategory: "Dresses",
+        brand: "SummerStyle",
+        price: 1299,
+        originalPrice: 2199,
+        rating: 4.7,
+        reviews: 423,
+        description: "Beautiful floral summer dress perfect for beach vacations and casual outings.",
+        image: "images/women/floral-summer-dress.jpg",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        stock: 29,
+        colors: ["Floral", "Blue", "Yellow"]
+      },
+      {
+        id: 17,
+        name: "Black Yoga Pants",
+        category: "Women",
+        subcategory: "Jeans",
+        brand: "ActiveWear",
+        price: 899,
+        originalPrice: 1499,
+        rating: 4.5,
+        reviews: 356,
+        description: "Comfortable black yoga pants perfect for gym and casual wear. High waist design.",
+        image: "images/women/black-yoga-pants.jpg",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        stock: 51,
+        colors: ["Black", "Grey", "Navy"]
+      },
+      {
+        id: 18,
+        name: "Striped Casual Shirt",
+        category: "Women",
+        subcategory: "T-Shirts",
+        brand: "CasualWear",
+        price: 699,
+        originalPrice: 1199,
+        rating: 4.4,
+        reviews: 289,
+        description: "Stylish striped casual shirt perfect for everyday wear. Breathable cotton fabric.",
+        image: "images/women/striped-casual-shirt.jpg",
+        sizes: ["XS", "S", "M", "L", "XL"],
+        stock: 35,
+        colors: ["Blue Stripe", "Pink Stripe", "Black Stripe"]
+      },
+      {
+        id: 19,
+        name: "Leather Crossbody Bag",
+        category: "Women",
+        subcategory: "Accessories",
+        brand: "FashionLux",
+        price: 1999,
+        originalPrice: 3499,
+        rating: 4.7,
+        reviews: 334,
+        description: "Premium leather crossbody bag perfect for casual and formal occasions.",
+        image: "images/women/leather-crossbody-bag.jpg",
+        sizes: ["One Size"],
+        stock: 18,
+        colors: ["Black", "Brown", "Tan"]
+      },
+      {
+        id: 20,
+        name: "Casual Sneakers Pink",
+        category: "Women",
+        subcategory: "Shoes",
+        brand: "StreetStyle",
+        price: 1699,
+        originalPrice: 2899,
+        rating: 4.6,
+        reviews: 389,
+        description: "Stylish pink casual sneakers perfect for everyday wear. Comfortable and trendy.",
+        image: "images/women/casual-sneakers-pink.jpg",
+        sizes: ["4", "5", "6", "7", "8", "9"],
+        stock: 44,
+        colors: ["Pink", "White", "Black"]
+      },
+
+      // Kids Products (10)
+      {
+        id: 21,
+        name: "Kids Blue T-Shirt",
+        category: "Kids",
+        subcategory: "T-Shirts",
+        brand: "KidsWear",
+        price: 349,
+        originalPrice: 599,
+        rating: 4.5,
+        reviews: 267,
+        description: "Comfortable blue t-shirt for kids. Perfect for daily wear and playtime.",
+        image: "images/kids/kids-blue-tshirt.jpg",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y"],
+        stock: 60,
+        colors: ["Blue", "Red", "Green"]
+      },
+      {
+        id: 22,
+        name: "Kids Denim Shorts",
+        category: "Kids",
+        subcategory: "Shorts",
+        brand: "PlayWear",
+        price: 449,
+        originalPrice: 799,
+        rating: 4.4,
+        reviews: 178,
+        description: "Durable denim shorts for kids. Great for outdoor activities and casual wear.",
+        image: "images/kids/kids-denim-shorts.jpg",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y"],
+        stock: 42,
+        colors: ["Blue", "Black"]
+      },
+      {
+        id: 23,
+        name: "Kids Grey Hoodie",
+        category: "Kids",
+        subcategory: "T-Shirts",
+        brand: "ComfortKids",
+        price: 699,
+        originalPrice: 1199,
+        rating: 4.6,
+        reviews: 234,
+        description: "Cozy grey hoodie perfect for winter and casual wear. Soft and warm.",
+        image: "images/kids/kids-grey-hoodie.jpg",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y"],
+        stock: 38,
+        colors: ["Grey", "Black", "Navy"]
+      },
+      {
+        id: 24,
+        name: "Kids Colorful Dress",
+        category: "Kids",
+        subcategory: "Dresses",
+        brand: "LittleStyle",
+        price: 599,
+        originalPrice: 999,
+        rating: 4.5,
+        reviews: 189,
+        description: "Colorful and fun dress for kids. Perfect for parties and special occasions.",
+        image: "images/kids/kids-colorful-dress.jpg",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y"],
+        stock: 35,
+        colors: ["Rainbow", "Pink", "Purple"]
+      },
+      {
+        id: 25,
+        name: "Kids Sport Shoes",
+        category: "Kids",
+        subcategory: "Shoes",
+        brand: "SportKids",
+        price: 1299,
+        originalPrice: 1999,
+        rating: 4.6,
+        reviews: 345,
+        description: "Comfortable sport shoes for active kids. Great for running and outdoor play.",
+        image: "images/kids/kids-sport-shoes.jpg",
+        sizes: ["1", "2", "3", "4", "5", "6"],
+        stock: 52,
+        colors: ["Black", "Blue", "Red"]
+      },
+      {
+        id: 26,
+        name: "Kids Graphic T-Shirt",
+        category: "Kids",
+        subcategory: "T-Shirts",
+        brand: "FunWear",
+        price: 399,
+        originalPrice: 699,
+        rating: 4.4,
+        reviews: 212,
+        description: "Fun graphic t-shirt with cool designs. Perfect for kids who love style.",
+        image: "images/kids/kids-graphic-tshirt.jpg",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y"],
+        stock: 48,
+        colors: ["Navy", "White", "Grey"]
+      },
+      {
+        id: 27,
+        name: "Kids Denim Jacket",
+        category: "Kids",
+        subcategory: "Jackets",
+        brand: "DenimKids",
+        price: 899,
+        originalPrice: 1499,
+        rating: 4.5,
+        reviews: 156,
+        description: "Stylish denim jacket for kids. Perfect for layering and casual outings.",
+        image: "images/kids/kids-denim-jacket.jpg",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y"],
+        stock: 28,
+        colors: ["Light Blue", "Dark Blue"]
+      },
+      {
+        id: 28,
+        name: "Kids Cargo Pants",
+        category: "Kids",
+        subcategory: "Shorts",
+        brand: "AdventureWear",
+        price: 699,
+        originalPrice: 1199,
+        rating: 4.5,
+        reviews: 198,
+        description: "Durable cargo pants for active kids. Perfect for outdoor adventures.",
+        image: "images/kids/kids-cargo-pants.jpg",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y"],
+        stock: 34,
+        colors: ["Khaki", "Black", "Olive"]
+      },
+      {
+        id: 29,
+        name: "Kids Winter Jacket",
+        category: "Kids",
+        subcategory: "Jackets",
+        brand: "WinterKids",
+        price: 1499,
+        originalPrice: 2499,
+        rating: 4.7,
+        reviews: 267,
+        description: "Warm and cozy winter jacket for kids. Perfect for cold weather.",
+        image: "images/kids/kids-winter-jacket.jpg",
+        sizes: ["2-3Y", "4-5Y", "6-7Y", "8-9Y", "10-11Y"],
+        stock: 25,
+        colors: ["Black", "Red", "Blue"]
+      },
+      {
+        id: 30,
+        name: "Kids Casual Sneakers",
+        category: "Kids",
+        subcategory: "Shoes",
+        brand: "KidsStyle",
+        price: 999,
+        originalPrice: 1599,
+        rating: 4.6,
+        reviews: 289,
+        description: "Comfortable casual sneakers for kids. Great for daily wear and play.",
+        image: "images/kids/kids-casual-sneakers.jpg",
+        sizes: ["1", "2", "3", "4", "5", "6"],
+        stock: 50,
+        colors: ["White", "Black", "Blue"]
+      }
+    ];
+
+    console.log('Seeding products into MySQL database...');
+    for (const p of defaultProducts) {
+      await this.create(p);
+    }
+    console.log('Product database seeded successfully!');
+  }
+};
+
+module.exports = ProductModel;

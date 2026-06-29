@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - FashionHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="logo" onclick="window.location.href='index.html'">FashionHub</div>
+      
+      <button class="menu-toggle">☰</button>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Search products..." id="searchInput">
+      </div>
+
+      <div class="nav-icons">
+        <button class="icon-button" id="userIcon">👤</button>
+        <div class="user-dropdown">
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+          </div>
+        </div>
+
+        <button class="icon-button" onclick="window.location.href='wishlist.html'">
+          ❤️
+          <span class="badge" id="wishlistBadge" style="display: none;">0</span>
+        </button>
+
+        <button class="icon-button" onclick="window.location.href='cart.html'">
+          🛒
+          <span class="badge" id="cartBadge" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Container -->
+  <div class="page-container">
+    <div class="section">
+      <!-- Breadcrumbs and Filter Chips -->
+      <div class="shop-meta">
+        <div class="breadcrumb" id="breadcrumbPath">
+          <a href="index.html">Home</a> &gt; <a href="shop.html">Shop</a>
+        </div>
+        <div class="results-header">
+          <div class="results-count" id="resultsCount">Showing 30 products</div>
+          <select id="sortBy" onchange="applyFiltersAndSort()">
+            <option value="default">Sort By</option>
+            <option value="price-low-high">Price: Low to High</option>
+            <option value="price-high-low">Price: High to Low</option>
+            <option value="newest">Newest First</option>
+            <option value="best-rated">Best Rated</option>
+          </select>
+        </div>
+        <div class="active-filters" id="activeFilters"></div>
+      </div>
+
+      <div class="shop-container">
+        <!-- Sidebar Filters -->
+        <div class="sidebar">
+          <!-- Search in Products -->
+          <div class="filter-group">
+            <h3 class="sidebar-title">Search</h3>
+            <input type="text" placeholder="Search products..." id="productSearch" style="margin-bottom: 1rem;" onkeyup="applyFiltersAndSort()">
+          </div>
+
+          <!-- Category Filter -->
+          <div class="filter-group">
+            <h3 class="sidebar-title">Category</h3>
+            <div class="filter-option">
+              <input type="checkbox" id="cat-men" name="category" value="Men" onchange="applyFiltersAndSort()">
+              <label for="cat-men">Men</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="cat-women" name="category" value="Women" onchange="applyFiltersAndSort()">
+              <label for="cat-women">Women</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="cat-kids" name="category" value="Kids" onchange="applyFiltersAndSort()">
+              <label for="cat-kids">Kids</label>
+            </div>
+          </div>
+
+          <!-- Subcategory Filter -->
+          <div class="filter-group">
+            <h3 class="sidebar-title">Type</h3>
+            <div class="filter-option">
+              <input type="checkbox" id="subcat-tshirts" name="subcategory" value="T-Shirts" onchange="applyFiltersAndSort()">
+              <label for="subcat-tshirts">T-Shirts</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="subcat-shirts" name="subcategory" value="Shirts" onchange="applyFiltersAndSort()">
+              <label for="subcat-shirts">Shirts</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="subcat-jeans" name="subcategory" value="Jeans" onchange="applyFiltersAndSort()">
+              <label for="subcat-jeans">Jeans</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="subcat-jackets" name="subcategory" value="Jackets" onchange="applyFiltersAndSort()">
+              <label for="subcat-jackets">Jackets</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="subcat-shoes" name="subcategory" value="Shoes" onchange="applyFiltersAndSort()">
+              <label for="subcat-shoes">Shoes</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="subcat-dresses" name="subcategory" value="Dresses" onchange="applyFiltersAndSort()">
+              <label for="subcat-dresses">Dresses</label>
+            </div>
+            <div class="filter-option">
+              <input type="checkbox" id="subcat-shorts" name="subcategory" value="Shorts" onchange="applyFiltersAndSort()">
+              <label for="subcat-shorts">Shorts</label>
+            </div>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="filter-group">
+            <h3 class="sidebar-title">Price Range</h3>
+            <div class="price-range">
+              <div class="price-inputs">
+                <input type="number" id="minPrice" placeholder="Min" value="0" onchange="applyFiltersAndSort()">
+                <input type="number" id="maxPrice" placeholder="Max" value="10000" onchange="applyFiltersAndSort()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Rating Filter -->
+          <div class="filter-group">
+            <h3 class="sidebar-title">Rating</h3>
+            <div class="filter-option">
+              <input type="radio" id="rating-all" name="ratingFilter" value="0" checked onchange="applyFiltersAndSort()">
+              <label for="rating-all">All</label>
+            </div>
+            <div class="filter-option">
+              <input type="radio" id="rating-4" name="ratingFilter" value="4" onchange="applyFiltersAndSort()">
+              <label for="rating-4">4⭐ & Above</label>
+            </div>
+            <div class="filter-option">
+              <input type="radio" id="rating-35" name="ratingFilter" value="3.5" onchange="applyFiltersAndSort()">
+              <label for="rating-35">3.5⭐ & Above</label>
+            </div>
+          </div>
+
+          <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;" onclick="location.reload()">Reset Filters</button>
+        </div>
+
+        <!-- Products Section -->
+        <div>
+          <div id="productsContainer" class="products-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About FashionHub</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Shipping Info</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Returns & Exchange</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 FashionHub. All rights reserved. | Made with ❤️ for fashion lovers</p>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    // Set checked state based on URL parameters
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get('category');
+    if (catParam) {
+      const checkbox = document.querySelector(`input[name="category"][value="${catParam}"]`);
+      if (checkbox) checkbox.checked = true;
+    }
+    const subcatParam = params.get('subcategory');
+    if (subcatParam) {
+      const checkbox = document.querySelector(`input[name="subcategory"][value="${subcatParam}"]`);
+      if (checkbox) checkbox.checked = true;
+    }
+    // Initial render and setup
+    applyFiltersAndSort();
+  </script>
+</body>
+</html>

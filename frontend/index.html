@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FashionHub - Premium Fashion & Streetwear</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-home">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="logo" onclick="window.location.href='index.html'">FashionHub</div>
+      
+      <button class="menu-toggle">☰</button>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+
+
+
+      <div class="nav-icons">
+        <button class="icon-button" id="userIcon">👤</button>
+        <div class="user-dropdown">
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+          </div>
+        </div>
+
+        <button class="icon-button" onclick="window.location.href='wishlist.html'">
+          ❤️
+          <span class="badge" id="wishlistBadge" style="display: none;">0</span>
+        </button>
+
+        <button class="icon-button" onclick="window.location.href='cart.html'">
+          🛒
+          <span class="badge" id="cartBadge" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to FashionHub</h1>
+      <p>Discover the latest fashion trends for Men, Women, and Kids</p>
+      <a href="shop.html" class="btn btn-primary">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-subtitle">Find your perfect style</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="category-card" onclick="window.location.href='shop.html?category=Men'" style="cursor: pointer;">
+        <img class="category-img" src="images/categories/category-men.jpg" alt="Men's Fashion">
+        <div class="category-content">
+          <h3 class="category-name">Men's Fashion</h3>
+        </div>
+      </div>
+
+      <div class="category-card" onclick="window.location.href='shop.html?category=Women'" style="cursor: pointer;">
+        <img class="category-img" src="images/categories/category-women.jpg" alt="Women's Fashion">
+        <div class="category-content">
+          <h3 class="category-name">Women's Fashion</h3>
+        </div>
+      </div>
+
+      <div class="category-card" onclick="window.location.href='shop.html?category=Kids'" style="cursor: pointer;">
+        <img class="category-img" src="images/categories/category-kids.jpg" alt="Kids Fashion">
+        <div class="category-content">
+          <h3 class="category-name">Kids Fashion</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Products -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Trending Products</h2>
+      <p class="section-subtitle">Most loved by our customers</p>
+    </div>
+
+    <div class="products-container" id="trendingProducts"></div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">New Arrivals</h2>
+      <p class="section-subtitle">Fresh styles just added</p>
+    </div>
+
+    <div class="products-container" id="newArrivals"></div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-subtitle">Handpicked highlights for you</p>
+    </div>
+
+    <div class="products-container" id="featuredProducts"></div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="section" style="background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(78, 205, 196, 0.1)); border-radius: 1.5rem;">
+    <div class="section-header">
+      <h2 class="section-title">Subscribe to Our Newsletter</h2>
+      <p class="section-subtitle">Get the latest deals and fashion tips delivered to your inbox</p>
+    </div>
+
+    <div style="max-width: 500px; margin: 0 auto; display: flex; gap: 1rem;">
+      <input type="email" placeholder="Enter your email" style="flex: 1;">
+      <button class="btn btn-primary">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- Featured Brands -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Featured Brands</h2>
+      <p class="section-subtitle">Shop from top fashion brands</p>
+    </div>
+
+    <div class="grid grid-5" id="brandsGrid">
+      <div style="background: var(--light-color); padding: 2rem; border-radius: 1rem; text-align: center;">
+        <h4>StyleWear</h4>
+      </div>
+      <div style="background: var(--light-color); padding: 2rem; border-radius: 1rem; text-align: center;">
+        <h4>DenimCo</h4>
+      </div>
+      <div style="background: var(--light-color); padding: 2rem; border-radius: 1rem; text-align: center;">
+        <h4>SportRun</h4>
+      </div>
+      <div style="background: var(--light-color); padding: 2rem; border-radius: 1rem; text-align: center;">
+        <h4>FormalStyle</h4>
+      </div>
+      <div style="background: var(--light-color); padding: 2rem; border-radius: 1rem; text-align: center;">
+        <h4>LeatherPro</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About FashionHub</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Shipping Info</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Returns & Exchange</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 FashionHub. All rights reserved. | Made with ❤️ for fashion lovers</p>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

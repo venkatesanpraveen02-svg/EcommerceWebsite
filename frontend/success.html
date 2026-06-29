@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed - FashionHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .success-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      width: 100%;
+      min-height: calc(100vh - 75px - 340px); /* Push footer to bottom and center content */
+    }
+
+    .success-card {
+      max-width: 700px;
+      width: 100%;
+      background: var(--white);
+      padding: 3.5rem 3rem;
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--border-color);
+      text-align: center;
+      animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+
+    /* Draw-path checkmark animation */
+    .success-icon-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .checkmark {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: block;
+      stroke-width: 3;
+      stroke: #fff;
+      stroke-miterlimit: 10;
+      box-shadow: inset 0px 0px 0px var(--success-color);
+      animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s;
+    }
+
+    .checkmark__circle {
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      stroke-width: 3;
+      stroke-miterlimit: 10;
+      stroke: var(--success-color);
+      fill: none;
+      animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+
+    .checkmark__check {
+      transform-origin: 50% 50%;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+    }
+
+    @keyframes stroke {
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes scale {
+      0%, 100% {
+        transform: none;
+      }
+      50% {
+        transform: scale3d(1.1, 1.1, 1);
+      }
+    }
+
+    @keyframes fill {
+      100% {
+        box-shadow: inset 0px 0px 0px 40px var(--success-color);
+      }
+    }
+
+    .success-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .success-subtitle {
+      color: var(--text-main);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      font-weight: 500;
+    }
+
+    /* Info card layout */
+    .order-details-card {
+      background: var(--light-color);
+      border-radius: 1rem;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      text-align: left;
+      border: 1px solid var(--border-color);
+    }
+
+    .order-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 2rem;
+    }
+
+    .detail-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .detail-label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .detail-value {
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    /* Action buttons centering */
+    .action-buttons-wrap {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: center;
+    }
+
+    .action-buttons-wrap button,
+    .action-buttons-wrap a {
+      flex: 1;
+      padding: 0.875rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      height: 48px;
+    }
+
+    @keyframes slideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .success-card {
+        padding: 2.5rem 2rem;
+      }
+      .success-title {
+        font-size: 1.875rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .success-wrapper {
+        padding: 2rem 1rem;
+      }
+      .success-card {
+        padding: 2rem 1.25rem;
+      }
+      .order-details-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+      .action-buttons-wrap {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="logo" onclick="window.location.href='index.html'">FashionHub</div>
+      
+      <button class="menu-toggle">☰</button>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Search products..." id="searchInput">
+      </div>
+
+      <div class="nav-icons">
+        <button class="icon-button" id="userIcon">👤</button>
+        <div class="user-dropdown">
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+          </div>
+        </div>
+
+        <button class="icon-button" onclick="window.location.href='wishlist.html'">
+          ❤️
+          <span class="badge" id="wishlistBadge" style="display: none;">0</span>
+        </button>
+
+        <button class="icon-button" onclick="window.location.href='cart.html'">
+          🛒
+          <span class="badge" id="cartBadge" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Wrapper -->
+  <div class="success-wrapper">
+    <div class="success-card">
+      
+      <!-- Premium Checkmark Animation -->
+      <div class="success-icon-container">
+        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+          <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+      
+      <h1 class="success-title">Order Placed Successfully!</h1>
+      <p class="success-subtitle">Thank you for your purchase at FashionHub</p>
+
+      <!-- Order Details Grid Card -->
+      <div class="order-details-card">
+        <div class="order-details-grid">
+          <div class="detail-block">
+            <span class="detail-label">Order Number</span>
+            <span class="detail-value" id="orderNumber">#FH000000</span>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Payment Method</span>
+            <span class="detail-value" id="paymentMethod">Cash on Delivery</span>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Total Amount</span>
+            <span class="detail-value" id="orderTotal">₹0.00</span>
+          </div>
+          <div class="detail-block">
+            <span class="detail-label">Estimated Delivery</span>
+            <span class="detail-value" id="deliveryDate">3-5 Business Days</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons-wrap">
+        <button class="btn btn-primary" onclick="window.location.href='profile.html'">
+          📦 Track Order
+        </button>
+        <button class="btn btn-outline" onclick="window.location.href='shop.html'">
+          🛍️ Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About FashionHub</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Shipping Info</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Returns & Exchange</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 FashionHub. All rights reserved. | Made with ❤️ for fashion lovers</p>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const orderId = localStorage.getItem('lastOrderId') || '#ORD-00000000';
+      const orderTotal = localStorage.getItem('lastOrderTotal') || '0.00';
+      const paymentMethod = localStorage.getItem('lastOrderPaymentMethod') || 'cod';
+      
+      document.getElementById('orderNumber').textContent = orderId;
+      document.getElementById('orderTotal').textContent = '₹' + orderTotal;
+
+      const paymentLabels = {
+        'card': 'Credit/Debit Card',
+        'upi': 'UPI/NetBanking',
+        'cod': 'Cash on Delivery'
+      };
+      document.getElementById('paymentMethod').textContent = paymentLabels[paymentMethod] || paymentMethod.toUpperCase();
+
+      // Estimate delivery date to 4 days from today
+      const delivery = new Date();
+      delivery.setDate(delivery.getDate() + 4);
+      const deliveryString = delivery.toLocaleDateString('en-IN', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      });
+      document.getElementById('deliveryDate').textContent = deliveryString;
+
+      // Clear the stored order info so it doesn't leak on refresh
+      localStorage.removeItem('lastOrderId');
+      localStorage.removeItem('lastOrderTotal');
+      localStorage.removeItem('lastOrderPaymentMethod');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - FashionHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-content">
+      <div class="logo" onclick="window.location.href='index.html'">FashionHub</div>
+      
+      <button class="menu-toggle">☰</button>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Search products..." id="searchInput">
+      </div>
+
+      <div class="nav-icons">
+        <button class="icon-button" id="userIcon">👤</button>
+        <div class="user-dropdown">
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+          </div>
+        </div>
+
+        <button class="icon-button" onclick="window.location.href='wishlist.html'">
+          ❤️
+          <span class="badge" id="wishlistBadge" style="display: none;">0</span>
+        </button>
+
+        <button class="icon-button" onclick="window.location.href='cart.html'">
+          🛒
+          <span class="badge" id="cartBadge" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Container -->
+  <div class="page-container">
+    <div class="section">
+      <!-- Breadcrumb -->
+      <p style="margin-bottom: 2rem; color: var(--text-light);">
+        <a href="index.html">Home</a> > <a href="shop.html">Shop</a> > <span id="productCategory"></span>
+      </p>
+
+      <!-- Product Details -->
+      <div class="product-details">
+        <!-- Product Gallery -->
+        <div class="product-gallery">
+          <div class="main-image">
+            <img id="mainImage" src="" alt="">
+          </div>
+          <div class="thumbnail-gallery"></div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-details-content">
+          <p class="product-details-category" id="productCategory"></p>
+          <h1 class="product-details-name" id="productName"></h1>
+          <div class="product-details-rating" id="productRating"></div>
+          
+          <div class="product-details-price" id="productPrice"></div>
+
+          <div class="product-stock" id="productStock"></div>
+
+          <p class="product-description" id="productDescription"></p>
+
+          <!-- Size Selector -->
+          <div class="size-selector">
+            <label style="display: block; margin-bottom: 1rem; font-weight: 600;">Select Size</label>
+            <div class="size-options" id="sizeOptions"></div>
+          </div>
+
+          <!-- Color Selector -->
+          <div class="color-selector">
+            <label style="display: block; margin-bottom: 1rem; font-weight: 600;">Select Color</label>
+            <div class="color-options" id="colorOptions"></div>
+          </div>
+
+          <!-- Quantity Selector -->
+          <div class="quantity-selector" style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <label for="quantity">Quantity:</label>
+              <div class="quantity-control">
+                <button type="button" id="qtyDecrease">−</button>
+                <input type="number" id="quantity" value="1" min="1" readonly style="width: 40px; border: none; background: transparent; text-align: center; font-weight: 600; font-size: 0.875rem; outline: none; margin: 0; padding: 0;">
+                <button type="button" id="qtyIncrease">+</button>
+              </div>
+            </div>
+            <span id="stockWarning" class="stock-warning" style="color: var(--accent-color); font-size: 0.875rem; font-weight: 600;"></span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button class="btn btn-primary" onclick="handleAddToCart()">
+              🛒 Add to Cart
+            </button>
+            <button class="btn btn-secondary" onclick="toggleWishlist(getProductIdFromURL())">
+              ❤️ Add to Wishlist
+            </button>
+          </div>
+
+          <button class="btn btn-success" style="width: 100%; margin-bottom: 2rem;" onclick="buyNow()">
+            🚀 Buy Now
+          </button>
+
+          <!-- Shipping Info -->
+          <div style="background: var(--light-color); padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 1rem;">Shipping & Returns</h4>
+            <p style="margin: 0.5rem 0; color: var(--text-light);">✓ Free shipping on orders above ₹500</p>
+            <p style="margin: 0.5rem 0; color: var(--text-light);">✓ Easy 30-day returns</p>
+            <p style="margin: 0.5rem 0; color: var(--text-light);">✓ Secure payment options</p>
+            <p style="margin: 0.5rem 0; color: var(--text-light);">✓ Cash on delivery available</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Similar Products -->
+      <section class="similar-products">
+        <h2 class="section-title">Similar Products</h2>
+        <div class="products-container" id="similarProducts"></div>
+      </section>
+
+      <!-- Reviews Section -->
+      <section class="reviews-section">
+        <h2 class="section-title">Customer Reviews</h2>
+        <div id="addReviewContainer"></div>
+        <div id="reviewsContainer"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>About FashionHub</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Shipping Info</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Returns & Exchange</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 FashionHub. All rights reserved. | Made with ❤️ for fashion lovers</p>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Image Preview Modal (Lightbox) -->
+  <div id="imageLightbox" class="lightbox-modal">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+    
+    <!-- Navigation Buttons -->
+    <button id="lightboxPrev" class="lightbox-nav-btn prev-btn" aria-label="Previous image">
+      &#8592; <span class="nav-text">Previous</span>
+    </button>
+    <button id="lightboxNext" class="lightbox-nav-btn next-btn" aria-label="Next image">
+      <span class="nav-text">Next</span> &#8594;
+    </button>
+    
+    <!-- Image Content Wrapper -->
+    <div class="lightbox-content-wrapper">
+      <img id="lightboxImg" src="" alt="Zoomed Product Image">
+    </div>
+    
+    <!-- Zoom Controls -->
+    <div class="lightbox-zoom-controls">
+      <button id="zoomOutBtn" class="zoom-btn" title="Zoom Out" aria-label="Zoom Out">-</button>
+      <span id="zoomIndicator">100%</span>
+      <button id="zoomInBtn" class="zoom-btn" title="Zoom In" aria-label="Zoom In">+</button>
+      <button id="zoomResetBtn" class="zoom-btn" title="Reset Zoom">Reset</button>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
